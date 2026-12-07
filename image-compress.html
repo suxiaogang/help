@@ -1089,15 +1089,16 @@
 
     stageImg(document.getElementById("srcStage"), f.preview || f.file);
 
-    document.getElementById("dstType").textContent =
-      niceType(fmt) + (fmt === "image/png" ? "（无损）" : " · 质量 " + quality.toFixed(2));
-
+    var dstType = document.getElementById("dstType");
     var dsz = document.getElementById("dstSize");
     var bar = document.getElementById("cmpBar");
     var barWrap = document.getElementById("cmpBarWrap");
     var txt = document.getElementById("cmpText");
 
+    var dstTypeBase = niceType(fmt) + (fmt === "image/png" ? "（无损）" : " · 质量 " + quality.toFixed(2));
+
     if (!f.out) {
+      dstType.textContent = dstTypeBase;
       dsz.textContent = "未转换";
       bar.style.width = "0%";
       barWrap.style.display = "none";
@@ -1108,7 +1109,8 @@
 
     barWrap.style.display = "";
     var after = f.out.blob.size;
-    dsz.textContent = humanSize(after) + " · " + f.out.w + "×" + f.out.h;
+    dstType.textContent = dstTypeBase + " · " + f.out.w + "×" + f.out.h;
+    dsz.textContent = humanSize(after);
     // 之前这里漏了渲染，转换后一栏始终是空的
     stageImg(document.getElementById("dstStage"), f.out.blob);
 
